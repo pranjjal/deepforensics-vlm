@@ -1,0 +1,60 @@
+# ============================================================
+# DeepForensics-VLM: Requirements
+# ============================================================
+
+# Core deep learning
+torch==2.1.0
+torchvision==0.16.0
+torchaudio==2.1.0
+
+# Transformers & PEFT (LoRA)
+transformers==4.37.2
+peft==0.9.0
+accelerate==0.27.2
+bitsandbytes==0.43.0
+
+# OpenCLIP
+open-clip-torch==2.24.0
+
+# Vision models
+timm==0.9.16
+einops==0.7.0
+
+# Face detection
+facenet-pytorch==2.5.3
+retinaface-pytorch==0.0.8
+
+# Video / image processing
+opencv-python-headless==4.9.0.80
+Pillow==10.2.0
+albumentations==1.3.1
+av==11.0.0
+
+# Gradio demo
+gradio==4.21.0
+
+# Experiment tracking
+wandb==0.16.4
+tensorboard==2.16.2
+
+# Scientific computing
+numpy==1.26.4
+scipy==1.12.0
+scikit-learn==1.4.1
+matplotlib==3.8.3
+seaborn==0.13.2
+pandas==2.2.1
+
+# Config management
+hydra-core==1.3.2
+omegaconf==2.3.0
+
+# Utilities
+tqdm==4.66.2
+rich==13.7.1
+Pydantic==2.6.3
+PyYAML==6.0.1
+
+# Testing
+pytest==8.1.0
+pytest-cov==4.1.0

@@ -1,0 +1,50 @@
+# ============================================================
+# Training Configuration
+# ============================================================
+training:
+  # Continual learning
+  epochs_per_task: 10
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 32
+  num_workers: 4
+
+  # EWC
+  ewc_lambda: 5000.0
+  ewc_n_samples: 1000         # Samples for Fisher computation
+
+  # Replay buffer
+  buffer_capacity: 5000
+  replay_batch_size: 16
+  balance_replay_classes: true
+
+  # Loss weights
+  method_loss_weight: 0.3
+  replay_loss_weight: 1.0
+  ewc_loss_weight: 1.0
+
+  # Optimizer
+  optimizer: "adamw"
+  lr_scheduler: "cosine"
+  clip_grad_norm: 1.0
+
+  # Logging
+  use_wandb: true
+  wandb_project: "deepforensics-vlm"
+  log_every_n_steps: 50
+
+  # Checkpointing
+  checkpoint_dir: "checkpoints"
+  save_best: true
+
+  # Device
+  device: "cuda"               # "cuda" | "cpu" | "mps"
+  mixed_precision: true        # Use bfloat16 for faster training
+
+  # Data
+  image_size: 224
+  max_frames_per_video: 32
+  fps_sample: 1.0
+
+  # Evaluation
+  eval_every_n_epochs: 1

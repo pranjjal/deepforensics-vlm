@@ -1,0 +1,55 @@
+# ============================================================
+# Dataset Configuration
+# ============================================================
+data:
+  # Root paths — update these to match your local setup
+  ff_root: "/data/FaceForensics++"          # FF++ root
+  celeb_df_root: "/data/Celeb-DF-v2"        # Celeb-DF v2 root
+  dfdc_root: "/data/DFDC"                   # DFDC root
+  wild_root: "/data/WildDeepfake"           # WildDeepfake root
+  genimage_root: "/data/GenImage"           # GenImage root
+
+  # FF++ specific
+  ff_compression: "c23"                     # "raw" | "c23" | "c40"
+  ff_methods:                               # Which manipulation methods to use
+    - "Deepfakes"
+    - "Face2Face"
+    - "FaceSwap"
+    - "NeuralTextures"
+    - "FaceShifter"
+  ff_max_per_video: 50                      # Max frames per video
+
+  # GenImage specific
+  genimage_models:
+    - "stable_diffusion_v_1_4"
+    - "stable_diffusion_v_1_5"
+    - "midjourney"
+    - "IF"
+    - "ADM"
+  genimage_max_per_model: 5000
+
+  # Preprocessing
+  preextracted_frames_dir: null             # If frames are pre-extracted
+
+  # Augmentation
+  augmentation: "forensics"                 # "standard" | "forensics"
+  jpeg_compression_prob: 0.5
+  jpeg_quality_range: [60, 95]
+
+  # Task sequence for continual learning
+  task_sequence:
+    - task_id: 0
+      name: "FF++"
+      dataset: "ff_plusplus"
+    - task_id: 1
+      name: "CelebDF"
+      dataset: "celeb_df"
+    - task_id: 2
+      name: "DFDC"
+      dataset: "dfdc"
+    - task_id: 3
+      name: "WildDeepfake"
+      dataset: "wild_deepfake"
+    - task_id: 4
+      name: "Diffusion"
+      dataset: "genimage"

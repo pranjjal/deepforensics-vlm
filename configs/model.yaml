@@ -1,0 +1,15 @@
+# ============================================================
+# Model Configuration
+# ============================================================
+model:
+  embed_dim: 768
+  clip_model: "ViT-L-14"
+  clip_pretrained: "openai"
+  use_lora: true
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  freq_in_channels: 1
+  use_vlm: false              # Set true when LLaVA available
+  vlm_model_id: "llava-hf/llava-1.5-7b-hf"
+  vlm_load_in_4bit: true
